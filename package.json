@@ -1,12 +1,13 @@
 {
   "name": "wyren-mcp",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "description": "Install the Wyren MCP server and agent skills for Claude Code",
   "bin": {
     "wyren-mcp": "setup.mjs"
   },
   "files": [
     "setup.mjs",
+    "lib/",
     "skills/"
   ],
   "keywords": [

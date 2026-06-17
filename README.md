@@ -33,3 +33,16 @@ claude mcp add --transport http --scope user wyren https://api.wyren.ai/mcp
 # Install skill (via skills CLI)
 npx skills add briarbearrr/wyren-mcp
 ```
+
+## Upgrading from older versions
+
+Versions `<= 1.2.x` installed a local render-worker daemon that started at login. Rendering now
+runs entirely server-side, so that worker has been retired. Running `npx wyren-mcp` (any 1.3.0+
+version) automatically removes the leftover login service. To remove it explicitly:
+
+```bash
+npx wyren-mcp --uninstall
+```
+
+This stops and removes the old worker service and its log; the MCP server, skill, and your login
+key (`~/.wyren/config.json`) are left in place.
