@@ -1,4 +1,3 @@
-# Never ship a local install or pack output. (Sourcemaps are excluded at sync
-# time by scripts/sync-worker.mjs, so they never land in the package tree.)
+# Never ship a local install or pack output.
 node_modules/
 *.tgz

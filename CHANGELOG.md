@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- **Removed** Retired the local render-worker daemon. Rendering moved fully server-side, and the backend's `/api/workers/connect` route no longer exists, so the daemon could only loop forever on a 401 against the gone route (growing an unbounded `~/.wyren/worker.log`). Deleted the worker runtime (`worker-launcher.mjs`, `worker-standalone/`, `lib/service.mjs`, `lib/config.mjs`, `lib/device-auth.mjs`, `lib/open-browser.mjs`, `scripts/`, `remotion-bundle/`) and the render dependencies. The package now only installs the MCP server + skills.
+- **Added** `setup.mjs` removes any stale worker service left by `<= 1.2.x` (systemd / launchd / Task Scheduler) on install — silent when none is found — and a new `--uninstall` / `--teardown` flag (`lib/cleanup.mjs`) tears it down explicitly. The login key at `~/.wyren/config.json` is left in place.
+
 ## 1.2.4
 
 - **Fixed** The daemon ran every dispatched job immediately at host-core concurrency, so a queue/batch of heavy renders starved the shared event loop until the in-process loopback file servers refused connections mid-render. It now caps concurrent heavy renders (default 1; `WYREN_MAX_CONCURRENT_RENDERS` to raise) and queues the rest — jobs are still ACK'd immediately so the backend never falls back. Built from monorepo main `d9744f8`.
